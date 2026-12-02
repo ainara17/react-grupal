@@ -33,26 +33,31 @@ async function fetchFilms(signal) {
 }
 
 //-------------------  Obtener una película ---------------------//
-async function fetchFilms(id, signal) {
+async function fetchFilmsById(id, signal) {
     return await fetchData(`/films/${id}`, signal);
 }
 
 // Obtener todos los personajes
-export async function fetchCharacters(signal) {
+async function fetchCharacters(signal) {
     return await fetchData("/people", signal);
 }
 
 // Obtener todas las localizaciones
-export async function fetchLocations(signal) {
+async function fetchLocations(signal) {
     return await fetchData("/locations", signal);
 }
 
 // Obtener todas las especies
-export async function fetchSpecies(signal) {
+async function fetchSpecies(signal) {
     return await fetchData("/species", signal);
 }
 
 // Obtener todos los vehículos
-export async function fetchVehicles(signal) {
+async function fetchVehicles(signal) {
     return await fetchData("/vehicles", signal);
+}
+
+
+export {
+    fetchFilms
 }
