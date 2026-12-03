@@ -1,11 +1,13 @@
+import FilmCard from "./FilmCard";
+
 function Films({ filmList }) {
 
     return (
         <>
             {filmList.map(film => (
-                <div className="film" key={film.id}>
-                    <span>{film.title}</span>
-                </div>
+                
+                <FilmCard key={film.id} film={film}/>
+
             ))}
         </>
     );
