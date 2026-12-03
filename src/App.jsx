@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import HomePage from './pages/Home';
 import Navbar from './components/Navbar';
+import FavoritePage from './pages/Favorites';
 
 import './App.css'
 
 function App() {
   const [page, setPage] = useState("home");
-  let body = (page == "home") ? <HomePage /> : <span>❤️</span>;
+  let body = (page == "home") ? <HomePage /> : <FavoritePage/>;
 
   return (
     <>

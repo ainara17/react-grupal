@@ -1,5 +1,7 @@
-
+ import { useContext } from "react";
+ import { FavoritesContext } from "../context/FavoritesContext.jsx";
 function FilmCard({ film }) {
+    const {toggleFavorite, isFavorite}= useContext(FavoritesContext);
 
     return (
         <article className="film-card">
@@ -21,7 +23,7 @@ function FilmCard({ film }) {
 
                 <span>{film.rt_score}%</span>
 
-                <button>❤️</button>
+                <button onClick={()=>toggleFavorite(film)}>{isFavorite(film.id) ? "\u2665" : "\u2661"}</button>
             </div>
 
         </article>
