@@ -1,49 +1,58 @@
+import { useState } from "react";
 import Films from "../components/Films";
-import { useState, useEffect } from "react";
-import { fetchFilms } from "../services/ghibliApi.js";
+import useFilms from "../hooks/useFilms";
+import useFilmsFilters from "../hooks/useFilmFilters";
+
 
 function HomePage() {
-    const [films, setFilms] = useState([]);
-        const [error, setError] = useState(null);
+    const { films, error, loading } = useFilms();
+    const {
+        search,
+        setSearch,
+        director,
+        setDirector,
+        year,
+        setYear,
+        directors,
+        years,
+        filteredFilms
+    } = useFilmsFilters(films);
+  
 
+  
 
-    useEffect(() => {
-        const controller = new AbortController();
+    if (loading) {
+        return <p>Cargando películas...</p>
+    }
 
-        async function getFilms() {
-            const data = await fetchFilms(controller.signal);
-        
-            if(data.error){
-                if (data.error.name !== "AbortError") {
-                        setError(data.error.message);
-                    }
-            }else{
-                setFilms(data);
-            }
-        }
-        getFilms();
-        console.log("1", films);
-        
+    if (error) {
+        return <p>Error: {error}</p>
+    }
 
-        return () => {
-            controller.abort()
-        }
-        
-
-    }, []);
-
-
-
-    
-
-    return(
+    return (
         <>
-        
-        <h1>La aldea de la Chihi </h1>
-        <Films filmList={films}></Films>
+            <h1>La aldea de la Chiji </h1>
+            <input type="text" placeholder="Busca a la Chiji" value={search} onChange={(e) => setSearch(e.target.value)}></input>
+            <select value={director} onChange={(e) => setDirector(e.target.value)}>
+                <option value="todos">Todos los directores</option>
+                {directors.map(director => (
+                    <option value={director} key={director}>
+                        {director}
+                    </option>
+                ))}
+            </select>
+             <select value={year} onChange={(e) => setYear(e.target.value)}>
+                <option value="todos">Todos los años</option>
+                {years.map(year => (
+                    <option value={year} key={year}>
+                        {year}
+                    </option>
+                ))}
+            </select>
+            <Films filmList={filteredFilms}></Films>
         </>
     )
-    
+
 }
 
 export default HomePage
