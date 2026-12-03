@@ -32,9 +32,13 @@ function HomePage() {
 
     }, []);
 
+
+
     
+
     return(
         <>
+        
         <h1>La aldea de la Chihi </h1>
         <Films filmList={films}></Films>
         </>
