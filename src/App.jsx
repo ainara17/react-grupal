@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import Films from './components/Films';
+import HomePage from './pages/Home';
+
 import './App.css'
 
 function App() {
@@ -7,8 +8,7 @@ function App() {
 
   return (
     <>
-    <span>Hello, world</span>
-    <Films></Films>
+    <HomePage></HomePage>
     </>
   )
 }
