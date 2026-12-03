@@ -1,14 +1,17 @@
 import { useState } from 'react'
 import HomePage from './pages/Home';
+import Navbar from './components/Navbar';
 
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [page, setPage] = useState("home");
+  let body = (page == "home") ? <HomePage /> : <span>❤️</span>;
 
   return (
     <>
-    <HomePage></HomePage>
+      <Navbar page={page} onPageChange={setPage}/>
+      {body}
     </>
   )
 }
