@@ -2,12 +2,35 @@ import { useState } from 'react'
 import HomePage from './pages/Home';
 import Navbar from './components/Navbar';
 import FavoritePage from './pages/Favorites';
+import FilmDetail from './pages/FilmDetail';
 
 import './App.css'
 
 function App() {
   const [page, setPage] = useState("home");
-  let body = (page == "home") ? <HomePage /> : <FavoritePage/>;
+  const [selectedFilm, setSelectedFilm] = useState(null);
+  const [previousPage, setPreviousPage] = useState("home");
+  
+  const showFilmDetail = (film) => {
+    setPreviousPage(page);
+    setSelectedFilm(film);
+    setPage("detail");
+  };
+
+ let body;
+
+    if (page === "home") {
+        body = <HomePage onSelectFilm={showFilmDetail} />;
+
+    } else if (page === "favoritos") {
+        body = <FavoritePage onSelectFilm={showFilmDetail} />;
+
+    } else if (page === "detail") {
+    body = <FilmDetail
+        film={selectedFilm}
+        onBack={() =>  setPage(previousPage)}
+    />;
+}
 
   return (
     <>
