@@ -1,12 +1,11 @@
 import { useContext, useState } from "react";
 import { FavoritesContext } from "../../context/FavoritesContext.jsx";
-import FilmModal from "../FilmModal.jsx";
 import styles from "./FilmCard.module.css"
 
-function FilmCard({ film }) {
+function FilmCard({ film, onSelectFilm }) {
 
     const { toggleFavorite, isFavorite } = useContext(FavoritesContext);
-    const [isModalOpen, setIsModalOpen] = useState(false);
+    
 
     return (
         <article className={styles.filmCard}>
@@ -35,18 +34,11 @@ function FilmCard({ film }) {
                     {isFavorite(film.id) ? "\u2665" : "\u2661"}
                 </button>
 
-                <button className={styles.infoButton} onClick={() => setIsModalOpen(true)}>
-                     Más información
-                </button>
+                <button className="info" onClick={()=>onSelectFilm(film)}>Más información</button>
 
             </div>
 
-            {isModalOpen && (
-                <FilmModal
-                    film={film}
-                    onClose={() => setIsModalOpen(false)}
-                />
-            )}
+           
 
         </article>
     )

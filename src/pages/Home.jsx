@@ -71,7 +71,7 @@ function HomePage({onSelectFilm}) {
                         ))}
                     </select>
                 </div>
-                <Films filmList={filteredFilms}></Films>
+                <Films filmList={filteredFilms} onSelectFilm={onSelectFilm}></Films>
             </section>
         </>
     )

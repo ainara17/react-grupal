@@ -12,7 +12,7 @@ return(
          <div className={styles.filmList}>
             {favorites.map(film => (
                 
-                <FilmCard key={film.id} film={film}  onSelectFilm={onSelectFilm}/>
+                <FilmCard key={film.id} film={film} onSelectFilm={onSelectFilm}/>
                 
             ))}
         </div>
