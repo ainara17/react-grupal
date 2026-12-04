@@ -43,6 +43,7 @@ function HomePage() {
                             src={film.image}
                             alt={film.title}
                             className="film-card-image"
+                            key={film.id}
                         />
                     ))}
                 </div>

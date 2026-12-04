@@ -1,4 +1,4 @@
-import FilmCard from "./FilmCard";
+import FilmCard from "./filmCards/FilmCard";
 
 function Films({ filmList }) {
 

@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { FavoritesContext } from "../context/FavoritesContext.jsx";
-import FilmCard from "../components/FilmCard.jsx";
+import FilmCard from "../components/filmCards/FilmCard.jsx";
 
 function FavoritePage() {
 
