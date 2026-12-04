@@ -1,7 +1,8 @@
 import { useState } from "react";
-import Films from "../components/Films";
+import Films from "../components/films/Films";
 import useFilms from "../hooks/useFilms";
 import useFilmsFilters from "../hooks/useFilmFilters";
+import styles from "../styles/Home.module.css";
 
 
 function HomePage({onSelectFilm}) {
@@ -33,39 +34,43 @@ function HomePage({onSelectFilm}) {
 
     return (
         <>
-            <h1>La aldea de la Chiji </h1>
-            <section>
+            <h1>Descubre el universo Ghibli</h1>
+            <section className={styles.featuredSection}>
                 <h2>Películas destacadas</h2>
 
-                <div>
+                <div className={styles.featuredFilms}>
                     {randomFilms.map(film => (
                         <img
                             src={film.image}
                             alt={film.title}
                             className="film-card-image"
+                            key={film.id}
                         />
                     ))}
                 </div>
             </section>
-            <section>
+            <section className={styles.catalogSection}>
                 <h2>Películas del estudio</h2>
-                <input type="text" placeholder="Busca a la Chiji" value={search} onChange={(e) => setSearch(e.target.value)}></input>
-                <select value={director} onChange={(e) => setDirector(e.target.value)}>
-                    <option value="todos">Todos los directores</option>
-                    {directors.map(director => (
-                        <option value={director} key={director}>
-                            {director}
-                        </option>
-                    ))}
-                </select>
-                <select value={year} onChange={(e) => setYear(e.target.value)}>
-                    <option value="todos">Todos los años</option>
-                    {years.map(year => (
-                        <option value={year} key={year}>
-                            {year}
-                        </option>
-                    ))}
-                </select>
+                <div className={styles.filters}>
+
+                    <input type="text" placeholder="Busca a la Chiji" value={search} onChange={(e) => setSearch(e.target.value)}></input>
+                    <select value={director} onChange={(e) => setDirector(e.target.value)}>
+                        <option value="todos">Todos los directores</option>
+                        {directors.map(director => (
+                            <option value={director} key={director}>
+                                {director}
+                            </option>
+                        ))}
+                    </select>
+                    <select value={year} onChange={(e) => setYear(e.target.value)}>
+                        <option value="todos">Todos los años</option>
+                        {years.map(year => (
+                            <option value={year} key={year}>
+                                {year}
+                            </option>
+                        ))}
+                    </select>
+                </div>
                 <Films filmList={filteredFilms} onSelectFilm={onSelectFilm}></Films>
             </section>
         </>

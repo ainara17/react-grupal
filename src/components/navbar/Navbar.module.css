@@ -1,0 +1,22 @@
+.navBar{
+    background-color: #F2E4DC;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.7rem 3rem 0.7rem 3rem;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    border: 1px solid #627368;
+    text-align: center;
+    align-items: center;
+}
+
+.navBar ul{
+    display: flex;  
+    gap: 1rem;
+    li{
+        list-style: none;
+        cursor: pointer;
+    }  
+}
