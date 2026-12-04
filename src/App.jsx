@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import HomePage from './pages/Home';
-import Navbar from './components/Navbar';
+import Navbar from './components/navbar/Navbar';
 import FavoritePage from './pages/Favorites';
 
 import './App.css'

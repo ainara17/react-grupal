@@ -40,18 +40,7 @@
     color: var(--text);
 }
 
-/* Línea decorativa debajo de los títulos */
 
-.featuredSection > h2::after,
-.catalogSection > h2::after {
-    content: "";
-    display: block;
-    width: 60px;
-    height: 3px;
-    margin-top: 12px;
-    background-color: var(--green-medium);
-    border-radius: 4px;
-}
 
 /* =========================================
    Películas destacadas
