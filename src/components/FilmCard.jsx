@@ -1,10 +1,10 @@
  import { useContext, useState } from "react";
  import { FavoritesContext } from "../context/FavoritesContext.jsx";
-import FilmModal from "./FilmModal.jsx";
-function FilmCard({ film }) {
+
+function FilmCard({ film, onSelectFilm }) {
 
     const {toggleFavorite, isFavorite}= useContext(FavoritesContext);
-    const [isModalOpen, setIsModalOpen]= useState(false);
+   
 
     return (
         <article className="film-card">
@@ -27,12 +27,10 @@ function FilmCard({ film }) {
                 <span>{film.rt_score}%</span>
 
                 <button onClick={()=>toggleFavorite(film)}>{isFavorite(film.id) ? "\u2665" : "\u2661"}</button>
-                <button className="info" onClick={()=>setIsModalOpen(true)}>Más información</button>
+                <button className="info" onClick={()=>onSelectFilm(film)}>Más información</button>
             </div>
 
-            {isModalOpen && (
-                <FilmModal film={film} onClose={()=>setIsModalOpen(false)}/>
-            )}
+            
 
         </article>
     )

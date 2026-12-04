@@ -4,7 +4,7 @@ import useFilms from "../hooks/useFilms";
 import useFilmsFilters from "../hooks/useFilmFilters";
 
 
-function HomePage() {
+function HomePage({onSelectFilm}) {
     const { films, error, loading } = useFilms();
     const {
         search,
@@ -66,7 +66,7 @@ function HomePage() {
                         </option>
                     ))}
                 </select>
-                <Films filmList={filteredFilms}></Films>
+                <Films filmList={filteredFilms} onSelectFilm={onSelectFilm}></Films>
             </section>
         </>
     )
