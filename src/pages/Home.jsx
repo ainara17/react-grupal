@@ -5,7 +5,7 @@ import useFilmsFilters from "../hooks/useFilmFilters";
 import styles from "../styles/Home.module.css";
 
 
-function HomePage() {
+function HomePage({onSelectFilm}) {
     const { films, error, loading } = useFilms();
     const {
         search,
