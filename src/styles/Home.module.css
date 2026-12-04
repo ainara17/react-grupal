@@ -1,0 +1,267 @@
+/* =========================================
+   HOME — Studio Ghibli
+   ========================================= */
+
+/* Variables de color */
+
+.featuredSection,
+.catalogSection {
+    --green-dark: #627368;
+    --green-medium: #758C65;
+    --green-light: #9AA680;
+    --cream: #D6D9C1;
+    --pink: #F2E4DC;
+    --text: #34443A;
+}
+
+/* =========================================
+   Estilos generales de las secciones
+   ========================================= */
+
+.featuredSection,
+.catalogSection {
+    box-sizing: border-box;
+    width: 92%;
+    max-width: 1440px;
+    margin: 40px auto;
+    padding: 32px;
+    border-radius: 24px;
+    color: var(--text);
+}
+
+/* Títulos de las secciones */
+
+.featuredSection > h2,
+.catalogSection > h2 {
+    margin: 0 0 24px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+/* Línea decorativa debajo de los títulos */
+
+.featuredSection > h2::after,
+.catalogSection > h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin-top: 12px;
+    background-color: var(--green-medium);
+    border-radius: 4px;
+}
+
+/* =========================================
+   Películas destacadas
+   ========================================= */
+
+.featuredSection {
+    background-color: var(--cream);
+    border: 1px solid var(--green-light);
+    box-shadow: 0 5px 15px rgba(98, 115, 104, 0.1);
+}
+
+.featuredFilms {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    gap: 24px;
+}
+
+/* Imágenes de las películas destacadas */
+
+.featuredFilms > img {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 5px 12px rgba(98, 115, 104, 0.2);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.featuredFilms > img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(98, 115, 104, 0.3);
+}
+
+/* =========================================
+   Catálogo de películas
+   ========================================= */
+
+.catalogSection {
+    background-color: #FAF7F2;
+    border: 1px solid var(--cream);
+    box-shadow: 0 5px 15px rgba(98, 115, 104, 0.08);
+}
+
+/* =========================================
+   Contenedor de filtros
+   ========================================= */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding: 20px;
+    background-color: var(--cream);
+    border: 1px solid var(--green-light);
+    border-radius: 16px;
+}
+
+/* =========================================
+   Buscador de películas
+   ========================================= */
+
+.filters > input {
+    box-sizing: border-box;
+    flex: 2;
+    min-width: 200px;
+    min-height: 48px;
+    padding: 12px 18px;
+    border: 1px solid var(--green-light);
+    border-radius: 12px;
+    background-color: #FAF7F2;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.filters > input::placeholder {
+    color: var(--green-dark);
+}
+
+.filters > input:hover {
+    border-color: var(--green-dark);
+}
+
+.filters > input:focus {
+    outline: none;
+    border-color: var(--green-dark);
+    box-shadow: 0 0 0 3px rgba(98, 115, 104, 0.25);
+}
+
+/* =========================================
+   Selectores de director y año
+   ========================================= */
+
+.filters > select {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 170px;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid var(--green-dark);
+    border-radius: 12px;
+    background-color: var(--green-dark);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.filters > select:hover {
+    background-color: #4B5D50;
+}
+
+.filters > select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(98, 115, 104, 0.35);
+}
+
+/* Opciones de los desplegables */
+
+.filters > select > option {
+    background-color: #FAF7F2;
+    color: var(--text);
+}
+
+/* =========================================
+   Responsive — Tablet
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .featuredSection,
+    .catalogSection {
+        padding: 24px;
+        margin: 30px auto;
+    }
+
+    .featuredFilms {
+        gap: 16px;
+    }
+
+    .filters > input {
+        flex-basis: 100%;
+    }
+}
+
+/* =========================================
+   Responsive — Móvil
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .featuredSection,
+    .catalogSection {
+        width: 94%;
+        margin: 24px auto;
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .featuredSection > h2,
+    .catalogSection > h2 {
+        font-size: 1.4rem;
+    }
+
+    .featuredFilms {
+        gap: 10px;
+    }
+
+    .featuredFilms > img {
+        border-radius: 10px;
+    }
+
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .filters > input,
+    .filters > select {
+        flex: auto;
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* =========================================
+   Accesibilidad — Movimiento reducido
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .featuredFilms > img,
+    .filters > input,
+    .filters > select {
+        transition: none;
+    }
+
+    .featuredFilms > img:hover {
+        transform: none;
+    }
+}
