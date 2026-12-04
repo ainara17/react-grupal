@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Films from "../components/Films";
+import Films from "../components/films/Films";
 import useFilms from "../hooks/useFilms";
 import useFilmsFilters from "../hooks/useFilmFilters";
 
@@ -48,7 +48,7 @@ function HomePage() {
                     ))}
                 </div>
             </section>
-            <section>
+            <section >
                 <h2>Películas del estudio</h2>
                 <input type="text" placeholder="Busca a la Chiji" value={search} onChange={(e) => setSearch(e.target.value)}></input>
                 <select value={director} onChange={(e) => setDirector(e.target.value)}>
