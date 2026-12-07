@@ -3,14 +3,32 @@
    ========================= */
 
 .footer {
-    width: 100%;
-    padding: 35px 45px 18px;
 
-    background-color: var(--color-surface);
-    color: var(--color-text);
-    border: 1px solid var(--color-primary);
+    padding: 80px ;
+
+    background-image:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.45),
+            rgba(255, 255, 255, 0.15)
+        ),
+        url("src/assets/fondos/fondoFooter.png");
+
+    background-position: center, center bottom;
+    background-repeat: no-repeat;
+    background-size: cover, 100% auto;
+
+    padding-bottom: 140px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-top: 1px solid var(--color-border);
+
+    box-shadow:
+        0 8px 24px rgba(98, 115, 104, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
-
 
 /* =========================
    CONTENIDO PRINCIPAL
@@ -38,16 +56,16 @@
 }
 
 .brand h3 {
-    font-size: 22px;
+    font-size: var(--font-size-xl);
 }
 
 .container h4 {
-    font-size: 15px;
+    font-size: var(--font-size-base);
 }
 
 .container p {
     max-width: 300px;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     line-height: 1.6;
 }
 
@@ -71,7 +89,7 @@
 
 .bottom p,
 .bottom span {
-    font-size: 12px;
+    font-size: var(--font-size-xs);;
 }
 
 .bottom span {

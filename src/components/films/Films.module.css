@@ -6,6 +6,6 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-evenly;
-    gap: var(--space-md);
-    padding: var(--space-md);
+    gap: var(--space-sm);
+    
 }

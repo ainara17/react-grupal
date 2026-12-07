@@ -46,6 +46,17 @@ body {
     line-height: 1.5;
     color: var(--color-text);
     background-color: var(--color-background);
+
+    background-image:
+        linear-gradient(rgba(98, 115, 104, 0.12),
+            rgba(98, 115, 104, 0.12)),
+        url("../assets/fondos/sellosFondo.png");
+
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
 }
 
 /* =========================

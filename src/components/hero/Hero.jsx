@@ -2,7 +2,7 @@ import styles from "./Hero.module.css";
 
 import tren from "../../assets/hero/tren.svg";
 import estela from "../../assets/hero/estela.webp";
-import logo from "../../assets/logoBlancoGhibli.png";
+import logo from "../../assets/logos/logoBlancoGhibli.png";
 
 // Configuración de las ondas del agua.
 // [posición X, posición Y, ancho, retraso]
@@ -111,6 +111,8 @@ function Hero() {
             <div className={styles.contenido}>
                 <img src={logo} alt="Studio Ghibli" />
             </div>
+
+           
         </section>
     );
 }

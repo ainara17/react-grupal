@@ -1,0 +1,180 @@
+/* =========================================
+   PÁGINA DE FAVORITOS
+   ========================================= */
+
+.favoritesPage {
+    position: relative;
+    z-index: 0;
+
+    width: 90%;
+    min-height: 80vh;
+
+    margin: 0 auto;
+    padding-top: 120px;
+    padding-bottom: var(--space-3xl);
+
+    color: var(--color-text-dark);
+}
+
+
+/* =========================================
+   ENCABEZADO
+   ========================================= */
+
+.favoritesHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+
+    padding: var(--space-2xl) var(--space-lg);
+    margin-bottom: var(--space-xl);
+
+    text-align: center;
+}
+
+.favoritesHeader h1 {
+    margin: 0;
+
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--color-text-dark);
+}
+
+.favoritesHeader p {
+    margin: 0;
+
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+}
+
+
+/* =========================================
+   ICONO DEL ENCABEZADO
+   ========================================= */
+
+.headerIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+
+    background-color: var(--color-glass-light);
+    backdrop-filter: blur(8px);
+
+    border: 1.5px solid var(--color-glass-border);
+    border-radius: var(--radius-full);
+
+    color: var(--color-primary);
+
+    box-shadow: 0 5px 15px rgba(98, 115, 104, 0.12);
+}
+
+
+/* =========================================
+   CONTADOR DE PELÍCULAS
+   ========================================= */
+
+.counter {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 8px 18px;
+
+    background-color: var(--color-glass-primary);
+    backdrop-filter: blur(8px);
+
+    border: 1px solid var(--color-glass-border);
+    border-radius: var(--radius-full);
+
+    color: var(--color-text-inverse);
+    font-size: var(--font-size-sm);
+}
+
+
+/* =========================================
+   CATÁLOGO DE FAVORITOS
+   ========================================= */
+
+.favoritesContent {
+    width: 100%;
+}
+
+
+/* =========================================
+   ESTADO VACÍO
+   ========================================= */
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+
+    max-width: 650px;
+    min-height: 250px;
+
+    margin: var(--space-xl) auto;
+    padding: var(--space-2xl);
+
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.45),
+        rgba(255, 255, 255, 0.15)
+    );
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1.5px solid var(--color-glass-border);
+    border-radius: var(--radius-xl);
+
+    box-shadow:
+        0 8px 24px rgba(98, 115, 104, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.emptyState svg {
+    color: var(--color-primary);
+}
+
+.emptyState h2 {
+    margin: 0;
+
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+}
+
+.emptyState p {
+    max-width: 400px;
+    margin: 0;
+
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .favoritesPage {
+        width: 92%;
+        padding-top: 100px;
+    }
+
+    .favoritesHeader {
+        padding: var(--space-xl) var(--space-md);
+    }
+
+    .emptyState {
+        padding: var(--space-lg);
+    }
+}

@@ -3,6 +3,7 @@ import Films from "../components/films/Films";
 import useFilms from "../hooks/useFilms";
 import useFilmsFilters from "../hooks/useFilmFilters";
 import Hero from "../components/hero/Hero";
+import { ChevronDown } from "lucide-react";
 import styles from "../styles/Home.module.css";
 
 
@@ -51,11 +52,17 @@ function HomePage({ onSelectFilm }) {
                             />
                         ))}
                     </div>
+
                 </section>
+                <a href="#catalog" className={styles.scrollDown}>
+                    <span>Explora todas películas</span>
+                    <ChevronDown size={32} strokeWidth={1.5} aria-hidden="true" />
+                </a>
 
 
             </div>
-            <section className={styles.catalogSection}>
+
+            <section id="catalog" className={styles.catalogSection}>
                 <h2>Películas del estudio</h2>
                 <div className={styles.filters}>
 
@@ -79,6 +86,7 @@ function HomePage({ onSelectFilm }) {
                 </div>
                 <Films filmList={filteredFilms} onSelectFilm={onSelectFilm}></Films>
             </section>
+
         </>
     )
 

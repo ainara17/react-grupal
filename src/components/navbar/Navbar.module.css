@@ -3,17 +3,55 @@
    ========================= */
 
 .navBar {
+    width: 100%;
+    text-align: center;
+}
+
+
+/* =========================
+   FONDO GLASSMORPHISM
+   ========================= */
+
+.navBarBackground {
     position: fixed;
     top: 0;
-    z-index: var(--z-navbar);
+    left: 0;
+    z-index: 1;
+
+    width: 100%;
+    height: calc(65px + 1.4rem);
+    background-color: rgba(98, 115, 104, 0.45);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow: 0 4px 16px rgba(52, 68, 58, 0.08);
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   CONTENIDO DE NAVEGACIÓN
+   ========================= */
+
+.navBarContent {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
 
+    box-sizing: border-box;
     width: 100%;
+    height: calc(65px + 1.4rem);
+
     padding: 0.7rem var(--space-2xl);
-    text-align: center;
 }
 
 
@@ -21,31 +59,53 @@
    LOGO
    ========================= */
 
-.navBar > img {
+.navBarContent>img {
     width: 65px;
-    opacity: 0.5;
+    opacity: 0.6;
+
+    transition: opacity var(--transition-normal);
 }
+
 
 
 /* =========================
    MENÚ DE NAVEGACIÓN
    ========================= */
 
-.navBar ul {
+.navBarContent ul {
     display: flex;
+    align-items: center;
     gap: var(--space-md);
-    color: var(--color-text-inverse-muted);
+
+    color: var(--color-text-inverse);
 }
 
-.navBar li {
+.navBarContent li {
     list-style: none;
     cursor: pointer;
-    transition: color 0.4s ease;
+   
+    transition: color var(--transition-normal);
+    transition: all 0.6s ease;
 }
 
-.navBar li:hover {
-    font-weight: var(--font-weight-medium);
-    color: var(--color-text-inverse);
+.navBarContent li:hover {
+    
+    color: var(--color-primary-hover);
+}
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 768px) {
+    .navBarContent {
+        padding: 0.7rem var(--space-md);
+    }
+
+    .navBarContent ul {
+        gap: var(--space-md);
+    }
 }
 
 
@@ -54,7 +114,9 @@
    ========================= */
 
 @media (prefers-reduced-motion: reduce) {
-    .navBar li {
+
+    .navBarContent li,
+    .navBarContent>img {
         transition: none;
     }
 }
