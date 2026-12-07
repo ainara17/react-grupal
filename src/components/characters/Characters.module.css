@@ -1,0 +1,27 @@
+.charactersList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.characterCard {
+    padding: 20px;
+    background-color: #f5f5ee;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    transition: transform 0.2s;
+}
+
+.characterCard:hover {
+    transform: translateY(-4px);
+}
+
+.characterCard h3 {
+    color: #52796f;
+    margin-bottom: 15px;
+}
+
+.characterCard p {
+    margin: 8px 0;
+}
