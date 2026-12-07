@@ -1,28 +1,33 @@
+/* =========================================
+   ESCENA PRINCIPAL
+   ========================================= */
+
 .escena {
+    /* Variables locales de la animación */
     --duracion: 16s;
     --estacion-x: 34.75%;
     --tren-ancho: 45.1%;
     --via-y: 77.9%;
-}
 
-.escena {
     position: relative;
     z-index: 0;
     width: 100%;
     aspect-ratio: 1672 / 941;
     overflow: hidden;
     isolation: isolate;
-    background: url('../../assets/hero/fondo.webp') center / 100% 100% no-repeat ;
-    
-    
+
+    background: url("../../assets/hero/fondo.webp") center / 100% 100% no-repeat;
 }
 
-/* El contenedor ocupa toda la escena: 100% = ancho de pantalla. */
+
+/* =========================================
+   TREN Y REFLEJO
+   ========================================= */
+
 .viaje {
     position: absolute;
     inset: 0;
     animation: recorrido var(--duracion) linear infinite;
-  
 }
 
 .tren {
@@ -52,26 +57,48 @@
     left: 0;
     width: 100%;
     overflow: hidden;
-    opacity: .43;
-    filter: blur(.65px);
-    mask-image: linear-gradient(to bottom, #000 0%, #0009 65%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #0009 65%, transparent 100%);
+
+    opacity: 0.43;
+    filter: blur(0.65px);
+
+    mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #0009 65%,
+        transparent 100%
+    );
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #0009 65%,
+        transparent 100%
+    );
 }
 
 .reflejo img {
     transform: scaleY(-1);
 }
 
-/* Siempre hacia la izquierda. El salto se hace fuera de la escena. */
+
+/* =========================================
+   ANIMACIÓN DEL RECORRIDO
+   ========================================= */
+
+/* El tren avanza hacia la izquierda.
+   El salto se realiza fuera de la escena. */
+
 @keyframes recorrido {
     0% {
         transform: translateX(0);
     }
 
-    /* 2 s de aceleraciÃ³n: velocidad inicial cero, final 25% del ancho/s. */
+    /* Aceleración progresiva durante 2 segundos */
     5% {
         transform: translateX(0);
-        animation-timing-function: cubic-bezier(.3333, 0, .6667, .3333);
+        animation-timing-function: cubic-bezier(
+            0.3333, 0, 0.6667, 0.3333
+        );
     }
 
     17.5% {
@@ -83,7 +110,7 @@
         transform: translateX(-103%);
     }
 
-    /* ReapariciÃ³n invisible: tren y estela completamente fuera del encuadre. */
+    /* Reaparición fuera del encuadre */
     44.9% {
         transform: translateX(-103%);
         animation-timing-function: steps(1, end);
@@ -96,19 +123,24 @@
 
     55% {
         transform: translateX(30%);
-        animation-timing-function: cubic-bezier(.3333, .6667, .6667, 1);
+        animation-timing-function: cubic-bezier(
+            0.3333, 0.6667, 0.6667, 1
+        );
     }
 
-    /* 2.4 s de frenado, sin salto de velocidad al llegar a la estaciÃ³n. */
+    /* Frenado progresivo hasta llegar a la estación */
     70%,
     100% {
         transform: translateX(0);
     }
 }
 
-/* La suspensiÃ³n cede ligeramente al frenar y vuelve al equilibrio. */
-@keyframes frenazo {
 
+/* =========================================
+   ANIMACIÓN DEL FRENADO
+   ========================================= */
+
+@keyframes frenazo {
     0%,
     5% {
         transform: rotate(0);
@@ -116,7 +148,7 @@
     }
 
     8% {
-        transform: rotate(.18deg);
+        transform: rotate(0.18deg);
         animation-timing-function: ease-in-out;
     }
 
@@ -127,27 +159,27 @@
     }
 
     62% {
-        transform: rotate(-.14deg);
+        transform: rotate(-0.14deg);
         animation-timing-function: ease-in-out;
     }
 
     69% {
-        transform: rotate(-.32deg);
+        transform: rotate(-0.32deg);
         animation-timing-function: ease-in-out;
     }
 
     70% {
-        transform: rotate(-.35deg);
+        transform: rotate(-0.35deg);
         animation-timing-function: ease-out;
     }
 
     71.8% {
-        transform: rotate(.12deg);
+        transform: rotate(0.12deg);
         animation-timing-function: ease-in-out;
     }
 
     73.1% {
-        transform: rotate(-.04deg);
+        transform: rotate(-0.04deg);
         animation-timing-function: ease-in-out;
     }
 
@@ -157,15 +189,11 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
 
-    .viaje,
-    .vagon {
-        animation: none;
-    }
-}
+/* =========================================
+   AGUA Y ONDAS
+   ========================================= */
 
-/* Efectos ambientales: capas independientes, sin JavaScript. */
 .agua {
     position: absolute;
     inset: 78% 0 0;
@@ -179,31 +207,45 @@
     top: var(--y);
     width: var(--w);
     height: 1.6%;
+
     border-radius: 50%;
     transform-origin: center;
-    background: linear-gradient(90deg, transparent, #ffe2b54a 35%, #ffe8c86b 50%, transparent);
-    filter: blur(.65px);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffe2b54a 35%,
+        #ffe8c86b 50%,
+        transparent
+    );
+
+    filter: blur(0.65px);
     opacity: 0;
+
     animation: onda 7s ease-in-out var(--delay) infinite;
 }
 
 @keyframes onda {
-
     0%,
     100% {
-        transform: translateX(-8%) scaleX(.55);
+        transform: translateX(-8%) scaleX(0.55);
         opacity: 0;
     }
 
     45% {
-        opacity: .48;
+        opacity: 0.48;
     }
 
     75% {
         transform: translateX(12%) scaleX(1.25);
-        opacity: .15;
+        opacity: 0.15;
     }
 }
+
+
+/* =========================================
+   ILUMINACIÓN AMBIENTAL
+   ========================================= */
 
 .luz {
     position: absolute;
@@ -211,36 +253,47 @@
     top: 60.5%;
     width: 7%;
     aspect-ratio: 1;
+
     transform: translate(-50%, -50%);
     border-radius: 50%;
     pointer-events: none;
-    background: radial-gradient(circle, #fff6c65c, #ffd48622 27%, transparent 65%);
+
+    background: radial-gradient(
+        circle,
+        #fff6c65c,
+        #ffd48622 27%,
+        transparent 65%
+    );
+
     mix-blend-mode: screen;
     animation: luz 5s ease-in-out infinite alternate;
 }
 
 @keyframes luz {
     from {
-        opacity: .22;
+        opacity: 0.22;
     }
 
     to {
-        opacity: .64;
+        opacity: 0.64;
     }
 }
 
-/* La estela va detrÃ¡s del sentido de avance (hacia la derecha).
-   Su intensidad sigue las mismas fases del recorrido. */
+
+/* =========================================
+   EFECTOS DEL MOVIMIENTO DEL TREN
+   ========================================= */
+
 .efectos {
     position: absolute;
     inset: 0;
     pointer-events: none;
     opacity: 0;
+
     animation: intensidad var(--duracion) linear infinite;
 }
 
 @keyframes intensidad {
-
     0%,
     5% {
         opacity: 0;
@@ -248,15 +301,15 @@
 
     17.5%,
     55% {
-        opacity: .72;
+        opacity: 0.72;
     }
 
     67% {
-        opacity: .16;
+        opacity: 0.16;
     }
 
     70% {
-        opacity: .05;
+        opacity: 0.05;
     }
 
     73%,
@@ -264,6 +317,14 @@
         opacity: 0;
     }
 }
+
+
+/* =========================================
+   ESTELA Y ESPUMA
+   ========================================= */
+
+/* La estela aparece detrás del tren y su intensidad
+   sigue las fases de aceleración y frenado. */
 
 .estela {
     position: absolute;
@@ -278,8 +339,9 @@
     width: 100%;
     height: 100%;
     object-fit: fill;
+
     transform-origin: 30% 70%;
-    animation: espuma .65s ease-in-out infinite alternate;
+    animation: espuma 0.65s ease-in-out infinite alternate;
 }
 
 .estela-secundaria {
@@ -287,24 +349,29 @@
     top: 97%;
     width: 115%;
     height: 16%;
-    opacity: .38;
+    opacity: 0.38;
 }
 
 .estela-secundaria img {
-    animation-delay: -.325s;
+    animation-delay: -0.325s;
 }
 
 @keyframes espuma {
     from {
-        transform: translateX(0) scaleY(.72);
-        opacity: .56;
+        transform: translateX(0) scaleY(0.72);
+        opacity: 0.56;
     }
 
     to {
         transform: translateX(2%) scaleY(1.09);
-        opacity: .95;
+        opacity: 0.95;
     }
 }
+
+
+/* =========================================
+   GOTAS DE AGUA
+   ========================================= */
 
 .gotas {
     position: absolute;
@@ -315,37 +382,59 @@
     position: absolute;
     top: 98%;
     left: var(--x);
-    width: .65%;
+    width: 0.65%;
     height: 8%;
+
     border-radius: 70% 40% 65% 45%;
-    background: linear-gradient(145deg, #fff1ce, #b3b6d6 65%, #686e9a);
+
+    background: linear-gradient(
+        145deg,
+        #fff1ce,
+        #b3b6d6 65%,
+        #686e9a
+    );
+
     transform-origin: center;
     opacity: 0;
-    animation: gota .72s linear var(--d) infinite;
+
+    animation: gota 0.72s linear var(--d) infinite;
 }
 
 @keyframes gota {
     0% {
         opacity: 0;
-        transform: translate(0, 0) scale(.25);
+        transform: translate(0, 0) scale(0.25);
     }
 
     16% {
-        opacity: .78;
+        opacity: 0.78;
     }
 
     48% {
-        transform: translate(var(--dx), var(--dy)) rotate(28deg) scale(var(--s));
-        opacity: .67;
+        transform: translate(var(--dx), var(--dy))
+                   rotate(28deg)
+                   scale(var(--s));
+
+        opacity: 0.67;
     }
 
     100% {
-        transform: translate(calc(var(--dx) * 2), 35%) rotate(70deg) scale(.25);
+        transform: translate(calc(var(--dx) * 2), 35%)
+                   rotate(70deg)
+                   scale(0.25);
+
         opacity: 0;
     }
 }
 
-/* PequeÃ±as vibraciones durante la marcha, con reposo en estaciÃ³n. */
+
+/* =========================================
+   SUSPENSIÓN Y VIBRACIONES
+   ========================================= */
+
+/* Pequeñas vibraciones durante el movimiento
+   y reposo al llegar a la estación. */
+
 @property --ghibli-hero-amplitud {
     syntax: "<percentage>";
     inherits: false;
@@ -354,46 +443,107 @@
 
 .suspension {
     position: relative;
-    animation: suspension var(--duracion) linear infinite, rodadura .38s ease-in-out infinite;
+
+    animation:
+        suspension var(--duracion) linear infinite,
+        rodadura 0.38s ease-in-out infinite;
 }
 
 @keyframes suspension {
-
     0%,
     5%,
+    70%,
     100% {
         --ghibli-hero-amplitud: 0%;
     }
 
     17.5%,
     55% {
-        --ghibli-hero-amplitud: .65%;
-    }
-
-    70%,
-    100% {
-        --ghibli-hero-amplitud: 0%;
+        --ghibli-hero-amplitud: 0.65%;
     }
 }
 
 @keyframes rodadura {
-
     0%,
     100% {
         transform: translateY(0);
     }
 
     25% {
-        transform: translateY(calc(-1 * var(--ghibli-hero-amplitud)));
+        transform: translateY(
+            calc(-1 * var(--ghibli-hero-amplitud))
+        );
     }
 
     75% {
-        transform: translateY(calc(.55 * var(--ghibli-hero-amplitud)));
+        transform: translateY(
+            calc(0.55 * var(--ghibli-hero-amplitud))
+        );
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
 
+/* =========================================
+   DEGRADADO DE LA PORTADA
+   ========================================= */
+
+.escena::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(5, 15, 35, 0.75) 0%,
+        rgba(5, 15, 35, 0.45) 25%,
+        rgba(5, 15, 35, 0.15) 40%,
+        transparent 60%
+    );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   CONTENIDO DE LA PORTADA
+   ========================================= */
+
+.contenido {
+    position: absolute;
+    z-index: 2;
+    top: 10%;
+    left: 50%;
+
+    width: 92%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.contenido > img {
+    width: 100%;
+    max-width: 880px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 600px) {
+    .contenido {
+        top: 7%;
+    }
+}
+
+
+/* =========================================
+   PREFERENCIAS DE MOVIMIENTO
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .viaje,
+    .vagon,
     .suspension,
     .efectos,
     .estela img,
@@ -406,64 +556,5 @@
     .efectos,
     .onda {
         opacity: 0;
-    }
-}
-
-/* Portada de la home: sin afectar a los estilos del resto de la app. */
-.escena::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        to bottom,
-        rgba(5, 15, 35, 0.75) 0%,
-        rgba(5, 15, 35, 0.45) 25%,
-        rgba(5, 15, 35, 0.15) 40%,
-        transparent 60%
-    );
-
-    pointer-events: none;
-    z-index: 1;
-}
-
-.contenido {
-    position: absolute;
-    z-index: 2;
-    top: 10%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 92%;
-    text-align: center;
-    color: #fff8e9;
-}
-
-.contenido > img{
-    width: 100%;
-    max-width: 880px;
-}
-
-.contenido h1 {
-    font: 500 clamp(1.3rem, 4.1vw, 3.8rem)/1.12 Georgia, "Times New Roman", serif;
-    text-shadow: 0 2px 12px #11284b;
-    margin: 0 0 clamp(8px, 1.6vw, 24px);
-    text-wrap: balance;
-}
-
-
-
-@media (max-width: 600px) {
-    .contenido {
-        top: 7%;
-    }
-
-    .enlace {
-        padding: .45em .9em;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .enlace {
-        transition: none;
     }
 }

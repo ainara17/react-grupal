@@ -1,3 +1,7 @@
+/* =========================
+   LISTADO DE PERSONAJES
+   ========================= */
+
 .charactersList {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -5,12 +9,19 @@
     margin: 20px 0;
 }
 
+
+/* =========================
+   TARJETA DE PERSONAJE
+   ========================= */
+
 .characterCard {
     padding: 20px;
-    background-color: #f5f5ee;
-    border-radius: 12px;
-    border: 1px solid #ddd;
-    transition: transform 0.2s;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    transition: transform var(--transition-fast);
 }
 
 .characterCard:hover {
@@ -18,10 +29,25 @@
 }
 
 .characterCard h3 {
-    color: #52796f;
+    color: var(--color-primary);
     margin-bottom: 15px;
 }
 
 .characterCard p {
     margin: 8px 0;
+}
+
+
+/* =========================
+   PREFERENCIAS DE MOVIMIENTO
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .characterCard {
+        transition: none;
+    }
+
+    .characterCard:hover {
+        transform: none;
+    }
 }

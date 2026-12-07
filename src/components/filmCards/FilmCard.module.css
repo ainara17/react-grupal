@@ -1,27 +1,23 @@
 /* =========================================
-   FILM CARD — Studio Ghibli
+   TARJETA DE PELÍCULA
    ========================================= */
 
 .filmCard {
-    --green-dark: #627368;
-    --green-medium: #758C65;
-    --green-light: #9AA680;
-    --cream: #D6D9C1;
-    --pink: #F2E4DC;
-
     position: relative;
     display: flex;
     flex-direction: column;
-    box-sizing: border-box;
     width: 100%;
     max-width: 320px;
-    background-color: var(--pink);
-    border: 1px solid var(--cream);
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 20px;
     overflow: hidden;
-    color: #34443A;
+    color: var(--color-text-dark);
+
     box-shadow: 0 5px 15px rgba(98, 115, 104, 0.15);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform var(--transition-normal),
+                box-shadow var(--transition-normal);
 }
 
 .filmCard:hover {
@@ -29,8 +25,9 @@
     box-shadow: 0 12px 25px rgba(98, 115, 104, 0.25);
 }
 
+
 /* =========================================
-   Imagen de la película
+   IMAGEN
    ========================================= */
 
 .filmCardImage {
@@ -40,8 +37,9 @@
     object-fit: cover;
 }
 
+
 /* =========================================
-   Contenedor de información
+   INFORMACIÓN
    ========================================= */
 
 .filmCardInfo {
@@ -52,112 +50,112 @@
     padding: 22px;
 }
 
-/* Título principal */
-
 .filmTitle {
-    margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
     line-height: 1.3;
-    color: #34443A;
 }
-
-/* Año y duración */
 
 .filmMetadata {
-    margin: 0;
     font-size: 0.85rem;
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     line-height: 1.5;
-    color: var(--green-dark);
+    color: var(--color-primary);
 }
-
-/* Puntuación */
 
 .filmScore {
     align-self: flex-start;
     margin: 6px 0 12px;
     padding: 5px 14px;
-    background-color: var(--cream);
+
+    background-color: var(--color-border);
     border-radius: 20px;
-    color: #34443A;
+
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
+
 /* =========================================
-   Botón de favoritos
+   BOTÓN DE FAVORITOS
    ========================================= */
 
 .favoriteButton {
     position: absolute;
     top: 14px;
     right: 14px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 44px;
     height: 44px;
-    padding: 0;
+
     border: none;
     border-radius: 50%;
-    background-color: var(--pink);
-    color: var(--green-dark);
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+
     font-size: 1.6rem;
-    cursor: pointer;
+
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition: background-color var(--transition-fast),
+                transform var(--transition-fast);
 }
 
 .favoriteButton:hover {
-    background-color: var(--cream);
+    background-color: var(--color-border);
     transform: scale(1.1);
 }
 
+
 /* =========================================
-   Botón de más información
+   BOTÓN DE INFORMACIÓN
    ========================================= */
 
-.info {
-    box-sizing: border-box;
+.infoButton {
     width: 100%;
     margin-top: auto;
     padding: 12px 16px;
+
     border: none;
-    border-radius: 12px;
-    background-color: var(--green-dark);
-    color: #FFFFFF;
-    font-family: inherit;
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+
     font-size: 0.9rem;
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     letter-spacing: 0.3px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
+
+    transition: background-color var(--transition-fast);
 }
 
 .infoButton:hover {
-    background-color: #4B5D50;
+    background-color: var(--color-primary-hover);
 }
 
+
 /* =========================================
-   Accesibilidad
+   ACCESIBILIDAD
    ========================================= */
 
 .favoriteButton:focus-visible,
 .infoButton:focus-visible {
-    outline: 3px solid var(--green-medium);
+    outline: 3px solid var(--color-secondary);
     outline-offset: 4px;
 }
 
+
 /* =========================================
-   Responsive
+   RESPONSIVE
    ========================================= */
 
 @media (max-width: 600px) {
     .filmCard {
         max-width: 100%;
-        border-radius: 16px;
+        border-radius: var(--radius-lg);
     }
 
     .filmCardInfo {
@@ -169,8 +167,9 @@
     }
 }
 
+
 /* =========================================
-   Preferencias de movimiento
+   PREFERENCIAS DE MOVIMIENTO
    ========================================= */
 
 @media (prefers-reduced-motion: reduce) {

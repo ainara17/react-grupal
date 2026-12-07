@@ -1,115 +1,65 @@
 /* =========================================
-   HOME — Studio Ghibli
+   PORTADA
    ========================================= */
 
-/* Variables de color */
-
-.featuredSection,
-.catalogSection {
-    --green-dark: #627368;
-    --green-medium: #758C65;
-    --green-light: #9AA680;
-    --cream: #D6D9C1;
-    --pink: #F2E4DC;
-    --text: #34443A;
-}
-
-/* =========================================
-   Estilos generales de las secciones
-   ========================================= */
-
-.featuredSection,
-.catalogSection {
-    box-sizing: border-box;
-    width: 92%;
-    max-width: 1440px;
-    margin: 40px auto;
-    padding: 32px;
-    border-radius: 24px;
-    color: var(--text);
-
-    
-}
-
-/* Títulos de las secciones */
-
-
-.catalogSection > h2 {
-    margin: 0 0 24px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.4rem;
-    font-weight: 500;
-    color: var(--text);
-}
-
-
-/* =========================================
-                Portada
-   ========================================= */
-
-.featuredSection > h2{
-    margin: 0 0 8px;
-    font-family: var(--font-primary);
-    font-size: 1.2rem;
-    font-weight: 500;
-    color: var(--text);
-}
-   .portada {
+.portada {
     position: relative;
     isolation: isolate;
     width: 100%;
 }
 
 
-
 /* =========================================
-Películas destacadas
-========================================= */
+   PELÍCULAS DESTACADAS
+   ========================================= */
+
 .featuredSection {
     position: absolute;
     z-index: 10;
     bottom: 9%;
     left: 84%;
     transform: translateX(-50%);
+
     width: 30%;
     max-width: 1200px;
-    background: transparent;
-    margin: 0;
-    background: rgba(255, 255, 255, 0.12);
+    padding: 24px;
+
+    color: var(--color-text-dark);
+    background-color: rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
+
     border: 1px solid rgba(255, 255, 255, 0.20);
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-    padding: 24px;
 }
 
-
+.featuredSection > h2 {
+    margin-bottom: 8px;
+    font-family: var(--font-primary);
+    font-size: 1.7rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-dark);
+}
 
 .featuredFilms {
     display: flex;
-    flex-direction: row;
-    gap: 1rem;
-   
-   
-
+    gap: var(--space-md);
 }
-
-/* Imágenes de las películas destacadas */
 
 .featuredFilms > img {
     display: block;
     width: 100%;
-    margin: 0;
     max-width: 180px;
     aspect-ratio: 2 / 3;
     object-fit: cover;
-    cursor: pointer;
-    border-radius: 16px;
-    box-shadow: 0 5px 12px rgba(98, 115, 104, 0.2);
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
 
+    cursor: pointer;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 5px 12px rgba(98, 115, 104, 0.2);
+
+    transition: transform var(--transition-normal),
+                box-shadow var(--transition-normal);
 }
 
 .featuredFilms > img:hover {
@@ -117,18 +67,36 @@ Películas destacadas
     box-shadow: 0 10px 20px rgba(98, 115, 104, 0.3);
 }
 
+
 /* =========================================
-   Catálogo de películas
+   CATÁLOGO DE PELÍCULAS
    ========================================= */
 
 .catalogSection {
-    background-color: #FAF7F2;
-    border: 1px solid var(--cream);
+    width: 92%;
+    max-width: 1440px;
+    margin: 40px auto;
+    padding: 32px;
+
+    color: var(--color-text-dark);
+    background-color: var(--color-surface-light);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
     box-shadow: 0 5px 15px rgba(98, 115, 104, 0.08);
 }
 
+.catalogSection > h2 {
+    margin-bottom: 24px;
+
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: var(--font-weight-medium);
+}
+
+
 /* =========================================
-   Contenedor de filtros
+   CONTENEDOR DE FILTROS
    ========================================= */
 
 .filters {
@@ -136,91 +104,104 @@ Películas destacadas
     flex-wrap: wrap;
     align-items: center;
     gap: 16px;
+
     margin-bottom: 32px;
     padding: 20px;
-    background-color: var(--cream);
-    border: 1px solid var(--green-light);
-    border-radius: 16px;
+
+    background-color: var(--color-border);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-lg);
 }
 
+
 /* =========================================
-   Buscador de películas
+   ESTILOS COMUNES DE LOS FILTROS
+   ========================================= */
+
+.filters > input,
+.filters > select {
+    min-height: 48px;
+    border-radius: var(--radius-md);
+}
+
+
+/* =========================================
+   BUSCADOR
    ========================================= */
 
 .filters > input {
-    box-sizing: border-box;
     flex: 2;
     min-width: 200px;
-    min-height: 48px;
     padding: 12px 18px;
-    border: 1px solid var(--green-light);
-    border-radius: 12px;
-    background-color: #FAF7F2;
-    color: var(--text);
-    font-family: inherit;
+
+    border: 1px solid var(--color-accent);
+    background-color: var(--color-surface-light);
+    color: var(--color-text-dark);
+
     font-size: 0.95rem;
-    transition: border-color 0.2s ease,
-                box-shadow 0.2s ease;
+
+    transition: border-color var(--transition-fast),
+                box-shadow var(--transition-fast);
 }
 
 .filters > input::placeholder {
-    color: var(--green-dark);
+    color: var(--color-primary);
 }
 
 .filters > input:hover {
-    border-color: var(--green-dark);
+    border-color: var(--color-primary);
 }
 
 .filters > input:focus {
-    outline: none;
-    border-color: var(--green-dark);
+    border-color: var(--color-primary);
     box-shadow: 0 0 0 3px rgba(98, 115, 104, 0.25);
 }
 
+
 /* =========================================
-   Selectores de director y año
+   SELECTORES DE DIRECTOR Y AÑO
    ========================================= */
 
 .filters > select {
-    box-sizing: border-box;
     flex: 1;
     min-width: 170px;
-    min-height: 48px;
     padding: 12px 16px;
-    border: 1px solid var(--green-dark);
-    border-radius: 12px;
-    background-color: var(--green-dark);
-    color: #FFFFFF;
-    font-family: inherit;
+
+    border: 1px solid var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+
     font-size: 0.9rem;
     cursor: pointer;
-    transition: background-color 0.2s ease,
-                box-shadow 0.2s ease;
+
+    transition: background-color var(--transition-fast),
+                box-shadow var(--transition-fast);
 }
 
 .filters > select:hover {
-    background-color: #4B5D50;
+    background-color: var(--color-primary-hover);
 }
 
 .filters > select:focus {
-    outline: none;
     box-shadow: 0 0 0 3px rgba(98, 115, 104, 0.35);
 }
 
-/* Opciones de los desplegables */
-
 .filters > select > option {
-    background-color: #FAF7F2;
-    color: var(--text);
+    background-color: var(--color-surface-light);
+    color: var(--color-text-dark);
 }
 
+
 /* =========================================
-   Responsive — Tablet
+   RESPONSIVE — TABLET
    ========================================= */
 
 @media (max-width: 900px) {
 
-    .featuredSection,
+    .featuredSection {
+        margin: 30px auto;
+    }
+
     .catalogSection {
         padding: 24px;
         margin: 30px auto;
@@ -235,8 +216,9 @@ Películas destacadas
     }
 }
 
+
 /* =========================================
-   Responsive — Móvil
+    RESPONSIVE — MÓVIL
    ========================================= */
 
 @media (max-width: 600px) {
@@ -246,7 +228,10 @@ Películas destacadas
         width: 94%;
         margin: 24px auto;
         padding: 16px;
-        border-radius: 16px;
+    }
+
+    .catalogSection {
+        border-radius: var(--radius-lg);
     }
 
     .featuredSection > h2,
@@ -277,8 +262,9 @@ Películas destacadas
     }
 }
 
+
 /* =========================================
-   Accesibilidad — Movimiento reducido
+   PREFERENCIAS DE MOVIMIENTO
    ========================================= */
 
 @media (prefers-reduced-motion: reduce) {

@@ -4,7 +4,7 @@ import Navbar from './components/navbar/Navbar';
 import FavoritePage from './pages/Favorites';
 import FilmDetail from './pages/FilmDetail';
 
-import './App.css'
+
 import Footer from './components/footer/Footer';
 
 function App() {

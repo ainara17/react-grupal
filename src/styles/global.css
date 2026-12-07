@@ -1,3 +1,7 @@
+/* =========================
+   FUENTES
+   ========================= */
+
 @font-face {
     font-family: "Ghibli";
     src: url("../assets/fonts/Ghibli.otf") format("opentype");
@@ -14,3 +18,64 @@
     font-display: swap;
 }
 
+/* =========================
+   RESET
+   ========================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+/* =========================
+   ESTILOS BASE
+   ========================= */
+
+html {
+    font-size: 100%;
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+/* =========================
+   ELEMENTOS HTML
+   ========================= */
+
+img {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+}
+
+/* =========================
+   ACCESIBILIDAD
+   ========================= */
+
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}

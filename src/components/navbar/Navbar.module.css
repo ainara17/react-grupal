@@ -1,34 +1,60 @@
-.navBar{
-    display: flex;
-    justify-content: space-between;
-    padding: 0.7rem 3rem 0.7rem 3rem;
-    width: 100%;
+/* =========================
+   BARRA DE NAVEGACIÓN
+   ========================= */
+
+.navBar {
     position: fixed;
     top: 0;
-    z-index: 99;
-    text-align: center;
+    z-index: var(--z-navbar);
+
+    display: flex;
+    justify-content: space-between;
     align-items: center;
+
+    width: 100%;
+    padding: 0.7rem var(--space-2xl);
+    text-align: center;
 }
 
-.navBar > img{
-    opacity: 0.5;
+
+/* =========================
+   LOGO
+   ========================= */
+
+.navBar > img {
     width: 65px;
+    opacity: 0.5;
 }
 
-.navBar ul{
-    display: flex;  
-    gap: 1rem;
-    color: rgba(255, 255, 255, 0.597);
-    li{
-        list-style: none;
-        cursor: pointer;
-        transition:  0.4s;
-        
-    }  
+
+/* =========================
+   MENÚ DE NAVEGACIÓN
+   ========================= */
+
+.navBar ul {
+    display: flex;
+    gap: var(--space-md);
+    color: var(--color-text-inverse-muted);
 }
 
- li:hover{
-    font-weight: 500;
-    color: white;
-   
+.navBar li {
+    list-style: none;
+    cursor: pointer;
+    transition: color 0.4s ease;
+}
+
+.navBar li:hover {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-inverse);
+}
+
+
+/* =========================
+   PREFERENCIAS DE MOVIMIENTO
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .navBar li {
+        transition: none;
+    }
 }

@@ -34,7 +34,7 @@ function FilmCard({ film, onSelectFilm }) {
                     {isFavorite(film.id) ? "\u2665" : "\u2661"}
                 </button>
 
-                <button className={styles.info} onClick={()=>onSelectFilm(film)}>Más información</button>
+                <button className={styles.infoButton} onClick={()=>onSelectFilm(film)}>Más información</button>
 
             </div>
 
