@@ -2,10 +2,11 @@ import { useState } from "react";
 import Films from "../components/films/Films";
 import useFilms from "../hooks/useFilms";
 import useFilmsFilters from "../hooks/useFilmFilters";
+import Hero from "../components/hero/Hero";
 import styles from "../styles/Home.module.css";
 
 
-function HomePage({onSelectFilm}) {
+function HomePage({ onSelectFilm }) {
     const { films, error, loading } = useFilms();
     const {
         search,
@@ -34,21 +35,26 @@ function HomePage({onSelectFilm}) {
 
     return (
         <>
-            <h1>Descubre el universo Ghibli</h1>
-            <section className={styles.featuredSection}>
-                <h2>Películas destacadas</h2>
+            <div className={styles.portada}>
 
-                <div className={styles.featuredFilms}>
-                    {randomFilms.map(film => (
-                        <img
-                            src={film.image}
-                            alt={film.title}
-                            className="film-card-image"
-                            key={film.id}
-                        />
-                    ))}
-                </div>
-            </section>
+                <Hero />
+                <section className={styles.featuredSection}>
+                    <h2>Películas destacadas</h2>
+
+                    <div className={styles.featuredFilms}>
+                        {randomFilms.map(film => (
+                            <img onClick={() => onSelectFilm(film)}
+                                src={film.image}
+                                alt={film.title}
+                                className="film-card-image"
+                                key={film.id}
+                            />
+                        ))}
+                    </div>
+                </section>
+
+
+            </div>
             <section className={styles.catalogSection}>
                 <h2>Películas del estudio</h2>
                 <div className={styles.filters}>
