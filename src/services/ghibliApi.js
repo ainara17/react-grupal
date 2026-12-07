@@ -59,5 +59,6 @@ async function fetchVehicles(signal) {
 
 
 export {
-    fetchFilms
+    fetchFilms,
+    fetchCharacters
 }
