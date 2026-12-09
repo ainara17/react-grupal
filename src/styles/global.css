@@ -1,0 +1,123 @@
+/* =========================
+   FUENTES
+   ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap');
+
+.logo-text {
+    font-family: 'Jost', sans-serif;
+  
+}
+
+@font-face {
+    font-family: "Ghibli";
+    src: url("../assets/fonts/Ghibli.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Ghibli";
+    src: url("../assets/fonts/Ghibli-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =========================
+   RESET
+   ========================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+/* =========================
+   ESTILOS BASE
+   ========================= */
+
+html {
+    font-size: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-background);
+
+    background-image:
+        linear-gradient(rgba(98, 115, 104, 0.12),
+            rgba(98, 115, 104, 0.12)),
+        url("../assets/fondos/sellosFondo.png");
+
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+}
+
+/* =========================
+   ELEMENTOS HTML
+   ========================= */
+
+img {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+}
+
+/* =========================
+   ACCESIBILIDAD
+   ========================= */
+
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+
+
+@media (max-width: 768px) {
+
+    body {
+        background-attachment: scroll;
+        background-size: cover;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+}

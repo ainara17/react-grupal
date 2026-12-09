@@ -1,0 +1,448 @@
+/* =========================================
+   PÁGINA DE DETALLE
+   ========================================= */
+
+.filmDetail {
+    width: 100%;
+    color: var(--color-text-dark);
+}
+
+
+/* =========================================
+   BANNER DE LA PELÍCULA
+   ========================================= */
+
+.banner {
+    position: relative;
+    z-index: 20;
+
+    width: 100%;
+    height: 40vh;
+    min-height: 250px;
+    max-height: 450px;
+
+    overflow: hidden;
+}
+
+.banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+   ========================================= */
+
+.detailContent {
+    position: relative;
+    z-index: 0;
+
+    width: 90%;
+    max-width: 1200px;
+
+    margin: var(--space-xl) auto;
+}
+
+
+/* =========================================
+   BOTÓN VOLVER
+   ========================================= */
+
+.backButton {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+
+    margin-bottom: var(--space-xl);
+    padding: 12px 20px;
+
+    background-color: var(--color-glass-primary);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border: 1px solid var(--color-glass-border);
+    border-radius: var(--radius-full);
+
+    color: var(--color-text-inverse);
+    font-family: var(--font-primary);
+
+    cursor: pointer;
+
+    transition: background-color var(--transition-fast);
+}
+
+.backButton:hover {
+    background-color: var(--color-glass-primary-hover);
+}
+
+.backButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   BOTÓN FAVORITO
+   ========================================= */
+.favoriteButton {
+    position: absolute;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+    padding: 0;
+
+    background-color: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: var(--radius-full);
+    color: var(--color-primary);
+    cursor: pointer;
+
+    transition: background-color var(--transition-fast),
+        transform var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.favoriteButton:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    transform: scale(1.08);
+}
+
+.favoriteButton[aria-pressed="true"] {
+    color: var(--color-favorite);
+}
+
+.favoriteButton:active {
+    transform: scale(0.95);
+}
+
+/* =========================================
+   DISTRIBUCIÓN DE LA PELÍCULA
+   ========================================= */
+
+.filmInfo {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-xl);
+
+    width: 100%;
+}
+
+
+/* =========================================
+   CARÁTULA
+   ========================================= */
+
+.poster {
+    display: block;
+
+    width: 30%;
+    max-width: 350px;
+    height: auto;
+
+    flex-shrink: 0;
+    align-self: stretch;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: var(--radius-xl);
+
+    box-shadow: 0 8px 24px rgba(52, 68, 58, 0.15);
+}
+
+/* =========================================
+   TARJETA DE INFORMACIÓN GLASSMORPHISM
+   ========================================= */
+
+.infoContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-md);
+
+    flex: 1;
+    min-width: 0;
+
+    padding: var(--space-xl);
+
+    background: linear-gradient(145deg,
+            rgba(255, 255, 255, 0.45),
+            rgba(255, 255, 255, 0.15));
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1.5px solid var(--color-glass-border);
+    border-radius: var(--radius-xl);
+
+    box-shadow:
+        0 8px 24px rgba(98, 115, 104, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+
+/* =========================================
+   TÍTULO Y TÍTULO ORIGINAL
+   ========================================= */
+
+.infoContainer h1 {
+    margin: 0;
+
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3vw, 3rem);
+
+    color: var(--color-text-dark);
+}
+
+.originalTitle {
+    margin: 0;
+
+    font-size: var(--font-size-lg);
+    color: var(--color-text);
+}
+
+
+/* =========================================
+   METADATOS: AÑO, DURACIÓN Y PUNTUACIÓN
+   ========================================= */
+
+.metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-lg);
+
+    padding-bottom: var(--space-lg);
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.metadata>span {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+
+    padding: 8px 14px;
+
+    background-color: var(--color-glass-light);
+
+    border: 1px solid var(--color-glass-border);
+    border-radius: var(--radius-full);
+
+    font-size: var(--font-size-sm);
+    color: var(--color-text-dark);
+}
+
+.metadata svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.metadata img {
+    width: 1.25rem;
+}
+
+
+/* =========================================
+   FICHA TÉCNICA: DIRECTOR Y PRODUCTOR
+   ========================================= */
+
+.credits {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+
+    padding: var(--space-md) 0;
+}
+
+.credits p {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+
+    margin: 0;
+}
+
+.credits svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   SINOPSIS
+   ========================================= */
+
+.description {
+    margin-top: var(--space-md);
+}
+
+.description h2 {
+    margin: 0 0 var(--space-md);
+
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+
+    color: var(--color-text-dark);
+}
+
+.description p {
+    margin: 0;
+
+    font-family: var(--font-primary);
+    line-height: 1.8;
+
+    color: var(--color-text-dark);
+}
+
+
+/* =========================================
+   SECCIÓN DE PERSONAJES
+   ========================================= */
+
+.charactersSection {
+    margin: var(--space-3xl) 0;
+}
+
+.sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+
+    margin-bottom: var(--space-xl);
+
+    font-family: var(--font-heading);
+    font-size: var(--font-size-2xl);
+
+    color: var(--color-text-dark);
+}
+
+.sectionTitle::after {
+    content: "";
+
+    flex: 1;
+    height: 1px;
+
+    background-color: var(--color-accent);
+}
+
+
+/* =========================================
+   RESPONSIVE: TABLET Y MÓVIL
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .banner {
+        height: 30vh;
+        min-height: 220px;
+    }
+
+    .detailContent {
+        width: 92%;
+    }
+
+    .filmInfo {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .poster {
+        width: 70%;
+        max-width: 280px;
+        height: auto;
+    }
+
+    .infoContainer {
+        box-sizing: border-box;
+        width: 100%;
+
+        padding: var(--space-lg);
+    }
+
+    .metadata {
+        gap: var(--space-sm);
+    }
+
+    .charactersSection {
+        margin: var(--space-xl) 0;
+    }
+
+    .sectionTitle {
+        font-size: var(--font-size-xl);
+    }
+
+    .filmInfo {
+        gap: var(--space-md);
+    }
+
+    .poster {
+        align-self: center;
+        aspect-ratio: 2 / 3;
+    }
+
+    .infoContainer h1 {
+        font-size: clamp(1.5rem, 5vw, 2rem);
+    }
+
+    .description p {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .detailContent {
+        margin-top: var(--space-lg);
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE: MÓVILES PEQUEÑOS
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    .poster {
+        width: 85%;
+    }
+
+    .infoContainer {
+        padding: var(--space-md);
+    }
+
+    .metadata>span {
+        padding: 6px 10px;
+    }
+
+    .credits {
+        gap: var(--space-sm);
+    }
+}
+
+
+/* =========================================
+   ACCESIBILIDAD: MOVIMIENTO REDUCIDO
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .backButton {
+        transition: none;
+    }
+}
