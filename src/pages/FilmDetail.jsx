@@ -1,5 +1,9 @@
+import { useContext } from "react";
+import { FavoritesContext } from "../context/FavoritesContext.jsx";
 import Characters from "../components/characters/Characters.jsx";
 import useCharacters from "../hooks/useCharacters.jsx";
+
+import { Heart } from "lucide-react";
 import styles from "../styles/FilmDetail.module.css";
 
 import {
@@ -20,6 +24,8 @@ function FilmDetail({ film, onBack }) {
         )
     );
 
+    const { toggleFavorite, isFavorite } = useContext(FavoritesContext);
+
     return (
         <main className={styles.filmDetail}>
 
@@ -31,23 +37,42 @@ function FilmDetail({ film, onBack }) {
             <div className={styles.detailContent}>
 
                 {/* BOTÓN VOLVER */}
-                <button
-                    className={styles.backButton}
-                    onClick={onBack}
-                >
-                    <ArrowLeft size={18} />
-                    Volver
-                </button>
+                <div className="buttonsDetail">
+
+                    <button
+                        className={styles.backButton}
+                        onClick={onBack}
+                    >
+                        <ArrowLeft size={18} />
+                        Volver
+                    </button>
+
+
+                    <button
+                        className={styles.favoriteButton}
+                        onClick={() => toggleFavorite(film)}
+                        aria-pressed={isFavorite(film.id)}
+                        aria-label={isFavorite(film.id) ? "Quitar de favoritos" : "Añadir a favoritos"}
+                    >
+                        <Heart
+                            size={32}
+                            strokeWidth={1.5}
+                            fill={isFavorite(film.id) ? "currentColor" : "none"}
+                        />
+                    </button>
+                </div>
 
                 {/* INFORMACIÓN DE LA PELÍCULA */}
                 <section className={styles.filmInfo}>
 
                     {/* Carátula */}
+
                     <img
                         className={styles.poster}
                         src={film.image}
                         alt={`Portada de ${film.title}`}
                     />
+
 
                     {/* Información general */}
                     <div className={styles.infoContainer}>
