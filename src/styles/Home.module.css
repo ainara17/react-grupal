@@ -19,44 +19,65 @@
 .featuredSection {
     position: absolute;
     z-index: 10;
-    bottom: 2%;
-    left: 84%;
-    transform: translateX(-50%);
+    top: 50%;
+right: 3%;
+transform: translateY(-50%);
 
-    width: 30%;
-    max-width: 1200px;
-    padding: 24px;
+width: 15%;
+max-width: 200px;
+padding: 16px;
+box-sizing: border-box;
+
+
+}
+
+.featuredSection>h2 {
+      margin-bottom: 12px;
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-inverse);
+    text-align: center;
+      text-transform: uppercase;
+    letter-spacing: 1.5px;
+
+    padding: 10px 8px 8px 8px;
+    color: var(--color-text-inverse);
+    background-color: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.featuredFilms {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: var(--space-sm);
+      align-items: center;
 
     color: var(--color-text-dark);
     background-color: rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
 
+
     border: 1px solid rgba(255, 255, 255, 0.20);
     border-radius: var(--radius-lg);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-}
-
-.featuredSection>h2 {
-    margin-bottom: 8px;
-    font-family: var(--font-primary);
-    font-size: 1.7rem;
-    font-weight: var(--font-weight-bold);
-    color: var(--color-text-dark);
-}
-
-.featuredFilms {
-    display: flex;
-    gap: var(--space-md);
+    
 }
 
 .featuredFilms>img {
     display: block;
     width: 100%;
-
-    max-width: 220px;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
+max-width: 130px;
+max-height: 25vh;
+aspect-ratio: 3 / 4;
+object-fit: cover;
 
     cursor: pointer;
     border-radius: var(--radius-lg);
@@ -92,11 +113,36 @@
     text-decoration: none;
     cursor: pointer;
 
+ 
+}
+
+.scrollDown span{
+       background-color: rgba(98, 115, 104, 0.224);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow: 0 4px 16px rgba(52, 68, 58, 0.08);
+
+    padding:0.5rem;
+    border-radius: 10px;
 }
 
 .scrollDown svg {
     display: block;
     animation: scrollBounce 2s ease-in-out infinite;
+    background-color: rgba(98, 115, 104, 0.224);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow: 0 4px 16px rgba(52, 68, 58, 0.08);
+    border-radius: 100%;
+    padding:0 0.5rem;
 }
 
 @keyframes scrollBounce {
@@ -125,6 +171,7 @@
     width: 95%;
     margin: 40px auto;
     color: var(--color-text-dark);
+    scroll-margin-top: calc(65px + 1.4rem + 32px);
 
 }
 
@@ -238,54 +285,78 @@
    RESPONSIVE — TABLET
    ========================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
 
-    .featuredSection {
-        margin: 30px auto;
+    .portada {
+        height: auto;
+        padding-top: 88px;
+        padding-bottom: 24px;
     }
 
-    .catalogSection {
-        padding: 24px;
-        margin: 30px auto;
+    .featuredSection {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+
+        width: 90%;
+        max-width: 600px;
+        margin: 24px auto;
+        padding: 0;
+    }
+
+    .featuredSection > h2 {
+        color: var(--color-text-dark);
     }
 
     .featuredFilms {
+        flex-direction: row;
+        justify-content: center;
         gap: 16px;
     }
 
-    .filters>input {
+    .featuredFilms > img {
+        width: 30%;
+        max-width: 150px;
+        max-height: none;
+    }
+
+    .scrollDown {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+
+        width: fit-content;
+        margin: 24px auto 0;
+        color: var(--color-text-dark);
+    }
+
+    .filters > input {
         flex-basis: 100%;
     }
 }
+
 
 
 /* =========================================
     RESPONSIVE — MÓVIL
    ========================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
 
-    .featuredSection,
     .catalogSection {
         width: 94%;
         margin: 24px auto;
-        padding: 16px;
-    }
-
-    .catalogSection {
-        border-radius: var(--radius-lg);
-    }
-
-    .featuredSection>h2,
-    .catalogSection>h2 {
-        font-size: 1.4rem;
     }
 
     .featuredFilms {
         gap: 10px;
+        padding: 12px;
     }
 
-    .featuredFilms>img {
+    .featuredFilms > img {
+        width: 30%;
         border-radius: 10px;
     }
 
@@ -296,11 +367,16 @@
         gap: 12px;
     }
 
-    .filters>input,
-    .filters>select {
+    .filters > input,
+    .filters > select {
         flex: auto;
         width: 100%;
         min-width: 0;
+    }
+
+    .scrollDown {
+        font-size: 0.95rem;
+        text-align: center;
     }
 }
 

@@ -7,21 +7,21 @@ function Navbar({ page, onPageChange }) {
             <div className={styles.navBarBackground}></div>
 
             <div className={styles.navBarContent}>
-                <img src="src/assets/logos/logoWebBlanco.png" alt="" width="80" />
+                <img onClick={() => onPageChange("home")} src="src/assets/logos/logoWebBlanco.svg" alt="" width="80" />
 
                 <ul>
                     <li onClick={() => onPageChange("home")}>
-                        Películas
+                        PELICULAS
                     </li>
 
                     <li onClick={() => onPageChange("favoritos")}>
-                        Favoritos
+                        FAVORITOS
                     </li>
                 </ul>
             </div>
 
         </nav>
     );
-}
+} 
 
 export default Navbar;

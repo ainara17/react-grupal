@@ -70,7 +70,7 @@ function FilmDetail({ film, onBack }) {
                             </span>
 
                             <span>
-                                🍅 {film.rt_score}%
+                                <img src="src/assets/rotten-tomatoes-64px.png" alt="Rotten Tomatoes" width="80" /> {film.rt_score}%
                             </span>
                         </div>
 

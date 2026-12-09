@@ -20,10 +20,7 @@ function FavoritePage({ onSelectFilm }) {
 
                 <h1>Mis películas favoritas</h1>
 
-                <p>
-                    Un pequeño rincón para tus historias favoritas
-                    del universo Ghibli.
-                </p>
+               
 
                 <span className={styles.counter}>
                     {favorites.length} películas guardadas

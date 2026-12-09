@@ -6,7 +6,7 @@ function Footer() {
       <div className={styles.container}>
 
         <div className={styles.brand}>
-          <h3>MovieApp</h3>
+          <h3>El MAPA de Ghibli</h3>
           <p>
             Tu espacio para descubrir, explorar y disfrutar
             del mundo del cine.
@@ -33,7 +33,7 @@ function Footer() {
       </div>
 
       <div className={styles.bottom}>
-        <p>© 2026 MovieApp. Todos los derechos reservados.</p>
+        <p>© 2026 El MAPA de Ghibli. Todos los derechos reservados.</p>
         <span>Hecho con pasión por el cine 🎬</span>
       </div>
     </footer>

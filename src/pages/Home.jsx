@@ -40,7 +40,7 @@ function HomePage({ onSelectFilm }) {
 
                 <Hero />
                 <section className={styles.featuredSection}>
-                    <h2>Películas destacadas</h2>
+                    <h2>DESTACADAS</h2>
 
                     <div className={styles.featuredFilms}>
                         {randomFilms.map(film => (
@@ -52,6 +52,7 @@ function HomePage({ onSelectFilm }) {
                             />
                         ))}
                     </div>
+                    
 
                 </section>
                 <a href="#catalog" className={styles.scrollDown}>
@@ -63,10 +64,10 @@ function HomePage({ onSelectFilm }) {
             </div>
 
             <section id="catalog" className={styles.catalogSection}>
-                <h2>Películas del estudio</h2>
+               
                 <div className={styles.filters}>
 
-                    <input type="text" placeholder="Busca a la Chiji" value={search} onChange={(e) => setSearch(e.target.value)}></input>
+                    <input type="text" placeholder="ej. ponyo" value={search} onChange={(e) => setSearch(e.target.value)}></input>
                     <select value={director} onChange={(e) => setDirector(e.target.value)}>
                         <option value="todos">Todos los directores</option>
                         {directors.map(director => (

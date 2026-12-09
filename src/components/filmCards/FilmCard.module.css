@@ -8,7 +8,8 @@
     flex-direction: column;
     box-sizing: border-box;
     width: 100%;
-    max-width: 320px;
+    max-width: 100%;
+    min-width: 0;
     overflow: hidden;
     border-radius: var(--radius-lg);
 
@@ -44,7 +45,8 @@
 .filmCardImage {
     display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
 }
 
 /* =========================================
@@ -104,7 +106,7 @@
 }
 
 .filmScore>span {
-    font-size: var(--font-size-sm);
+    width: 1.25rem;
 }
 
 
@@ -212,35 +214,61 @@
 
 
 /* =========================================
-   RESPONSIVE
+   RESPONSIVE - TABLET Y MÓVIL
    ========================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+
+    .filmCardInfo {
+        padding: var(--space-md);
+    }
+
+    .filmTitle {
+        font-size: 1.1rem;
+        overflow-wrap: anywhere;
+    }
+
+    .metadataRow {
+        gap: 6px;
+    }
+
+    .infoButton {
+        font-size: 0.85rem;
+    }
+
+    .favoriteButton {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE - MÓVIL PEQUEÑO
+   ========================================= */
+
+@media (max-width: 480px) {
+
     .filmCard {
-        max-width: 100%;
         padding: var(--space-sm);
-        border-radius: var(--radius-lg);
     }
 
     .imageContainer {
         border-radius: var(--radius-md);
     }
 
+    .filmCardInfo {
+        padding: var(--space-sm);
+    }
+
     .filmTitle {
         font-size: var(--font-size-base);
     }
 
-    .favoriteButton {
-        width: 36px;
-        height: 36px;
-    }
-
     .filmScore {
         padding-left: 0;
-        border-left: none;
     }
 }
-
 
 /* =========================================
    PREFERENCIAS DE MOVIMIENTO

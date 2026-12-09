@@ -522,7 +522,7 @@
 
 .contenido > img {
     width: 100%;
-    max-width: 880px;
+    max-width: 800px;
 }
 
 
@@ -531,9 +531,28 @@
    RESPONSIVE
    ========================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 1024px) {
+
     .contenido {
-        top: 7%;
+        top: 8%;
+        width: 80%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .escena {
+        width: 100%;
+        aspect-ratio: 1672 / 941;
+    }
+
+    .contenido {
+        top: 8%;
+        width: 85%;
+    }
+
+    .contenido > img {
+        width: 100%;
     }
 }
 

@@ -45,7 +45,7 @@ function FilmCard({ film, onSelectFilm }) {
                     </p>
 
                     <span className={styles.filmScore} title="Rotten Tomatoes">
-                        <span role="img" aria-label="Rotten Tomatoes">🍅</span>
+                        <span role="img" aria-label="Rotten Tomatoes"><img src="src/assets/rotten-tomatoes-64px.png" alt="Rotten Tomatoes" width="80" /></span>
                         {film.rt_score}%
                     </span>
 

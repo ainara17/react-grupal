@@ -212,6 +212,10 @@
     flex-shrink: 0;
 }
 
+.metadata img{
+    width: 1.25rem;
+}
+
 
 /* =========================================
    FICHA TÉCNICA: DIRECTOR Y PRODUCTOR
@@ -341,6 +345,28 @@
 
     .sectionTitle {
         font-size: var(--font-size-xl);
+    }
+
+    .filmInfo {
+    gap: var(--space-md);
+    }
+
+    .poster {
+        align-self: center;
+        aspect-ratio: 2 / 3;
+    }
+
+    .infoContainer h1 {
+        font-size: clamp(1.5rem, 5vw, 2rem);
+    }
+
+    .description p {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .detailContent {
+        margin-top: var(--space-lg);
     }
 }
 
