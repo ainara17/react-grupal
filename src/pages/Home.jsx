@@ -2,10 +2,12 @@ import { useState } from "react";
 import Films from "../components/films/Films";
 import useFilms from "../hooks/useFilms";
 import useFilmsFilters from "../hooks/useFilmFilters";
+import Hero from "../components/hero/Hero";
+import { ChevronDown } from "lucide-react";
 import styles from "../styles/Home.module.css";
 
 
-function HomePage({onSelectFilm}) {
+function HomePage({ onSelectFilm }) {
     const { films, error, loading } = useFilms();
     const {
         search,
@@ -34,26 +36,38 @@ function HomePage({onSelectFilm}) {
 
     return (
         <>
-            <h1>Descubre el universo Ghibli</h1>
-            <section className={styles.featuredSection}>
-                <h2>Películas destacadas</h2>
+            <div className={styles.portada}>
 
-                <div className={styles.featuredFilms}>
-                    {randomFilms.map(film => (
-                        <img
-                            src={film.image}
-                            alt={film.title}
-                            className="film-card-image"
-                            key={film.id}
-                        />
-                    ))}
-                </div>
-            </section>
-            <section className={styles.catalogSection}>
-                <h2>Películas del estudio</h2>
+                <Hero />
+                <section className={styles.featuredSection}>
+                    <h2>DESTACADAS</h2>
+
+                    <div className={styles.featuredFilms}>
+                        {randomFilms.map(film => (
+                            <img onClick={() => onSelectFilm(film)}
+                                src={film.image}
+                                alt={film.title}
+                                className="film-card-image"
+                                key={film.id}
+                            />
+                        ))}
+                    </div>
+                    
+
+                </section>
+                <a href="#catalog" className={styles.scrollDown}>
+                    <span>Explora todas películas</span>
+                    <ChevronDown size={32} strokeWidth={1.5} aria-hidden="true" />
+                </a>
+
+
+            </div>
+
+            <section id="catalog" className={styles.catalogSection}>
+               
                 <div className={styles.filters}>
 
-                    <input type="text" placeholder="Busca a la Chiji" value={search} onChange={(e) => setSearch(e.target.value)}></input>
+                    <input type="text" placeholder="ej. ponyo" value={search} onChange={(e) => setSearch(e.target.value)}></input>
                     <select value={director} onChange={(e) => setDirector(e.target.value)}>
                         <option value="todos">Todos los directores</option>
                         {directors.map(director => (
@@ -73,6 +87,7 @@ function HomePage({onSelectFilm}) {
                 </div>
                 <Films filmList={filteredFilms} onSelectFilm={onSelectFilm}></Films>
             </section>
+
         </>
     )
 

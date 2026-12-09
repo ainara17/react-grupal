@@ -1,27 +1,153 @@
+/* =========================================
+   LISTADO DE PERSONAJES
+   ========================================= */
+
 .charactersList {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-    margin: 20px 0;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--space-lg);
+
+    margin: var(--space-xl) 0;
 }
+
+
+/* =========================================
+   TARJETA GLASSMORPHISM
+   ========================================= */
 
 .characterCard {
-    padding: 20px;
-    background-color: #f5f5ee;
-    border-radius: 12px;
-    border: 1px solid #ddd;
-    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+
+    padding: var(--space-lg);
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.45),
+        rgba(255, 255, 255, 0.15)
+    );
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1.5px solid var(--color-glass-border);
+    border-radius: var(--radius-xl);
+
+    box-shadow:
+        0 8px 24px rgba(98, 115, 104, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+
+    color: var(--color-text-dark);
 }
 
-.characterCard:hover {
-    transform: translateY(-4px);
+
+/* =========================================
+   CABECERA DEL PERSONAJE
+   ========================================= */
+
+.characterHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+
+    padding-bottom: var(--space-md);
+    margin-bottom: var(--space-md);
+
+    border-bottom: 1px solid var(--color-border);
 }
 
-.characterCard h3 {
-    color: #52796f;
-    margin-bottom: 15px;
+.characterHeader h3 {
+    margin: 0;
+
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+    color: var(--color-text-dark);
+
+    overflow-wrap: anywhere;
 }
 
-.characterCard p {
-    margin: 8px 0;
+
+/* =========================================
+   AVATAR DEL PERSONAJE
+   ========================================= */
+
+.characterAvatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+
+    background-color: var(--color-glass-primary);
+
+    border: 1px solid var(--color-glass-border);
+    border-radius: var(--radius-full);
+
+    color: var(--color-text-inverse);
+}
+
+.characterAvatar img {
+    display: block;
+
+    width: 65%;
+    height: 65%;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   INFORMACIÓN DEL PERSONAJE
+   ========================================= */
+
+.characterInfo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.characterInfo p {
+    display: grid;
+    grid-template-columns: 20px auto 1fr;
+    align-items: center;
+    gap: var(--space-sm);
+
+    margin: 0;
+
+    font-size: var(--font-size-sm);
+}
+
+.characterInfo svg {
+    color: var(--color-primary);
+}
+
+.characterInfo strong {
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text);
+}
+
+.characterInfo span {
+    text-align: right;
+    overflow-wrap: anywhere;
+
+    color: var(--color-text-dark);
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    .charactersList {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+
+    .characterCard {
+        padding: var(--space-md);
+    }
 }

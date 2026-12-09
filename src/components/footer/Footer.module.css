@@ -1,0 +1,150 @@
+/* =========================
+   FOOTER
+   ========================= */
+
+.footer {
+
+    padding: 80px ;
+
+    background-image:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.45),
+            rgba(255, 255, 255, 0.15)
+        ),
+        url("src/assets/fondos/fondoFooter.png");
+
+    background-position: center, center bottom;
+    background-repeat: no-repeat;
+    background-size: cover, 100% auto;
+
+    padding-bottom: 140px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-top: 1px solid var(--color-border);
+
+    box-shadow:
+        0 8px 24px rgba(98, 115, 104, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* =========================
+   CONTENIDO PRINCIPAL
+   ========================= */
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 30px;
+}
+
+
+/* =========================
+   TIPOGRAFÍA
+   ========================= */
+
+.brand h3,
+.container h4 {
+    color: var(--color-text-dark);
+    margin-bottom: 12px;
+}
+
+.brand h3 {
+    font-size: var(--font-size-xl);
+}
+
+.container h4 {
+    font-size: var(--font-size-base);
+}
+
+.container p {
+    max-width: 300px;
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+}
+
+
+/* =========================
+   PARTE INFERIOR
+   ========================= */
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.bottom p,
+.bottom span {
+    font-size: var(--font-size-xs);;
+}
+
+.bottom span {
+    font-style: italic;
+}
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 1024px) {
+
+    .footer {
+        padding: 40px 30px 80px;
+    }
+
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .footer {
+        padding: 30px 20px 60px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+
+
+@media (max-width: 650px) {
+    .footer {
+        padding: 30px 20px 18px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

@@ -1,37 +1,46 @@
 /* =========================================
-   FILM CARD — Studio Ghibli
+   TARJETA DE PELÍCULA
    ========================================= */
 
 .filmCard {
-    --green-dark: #627368;
-    --green-medium: #758C65;
-    --green-light: #9AA680;
-    --cream: #D6D9C1;
-    --pink: #F2E4DC;
-
     position: relative;
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
     width: 100%;
-    max-width: 320px;
-    background-color: var(--pink);
-    border: 1px solid var(--cream);
-    border-radius: 20px;
+    max-width: 100%;
+    min-width: 0;
     overflow: hidden;
-    color: #34443A;
-    box-shadow: 0 5px 15px rgba(98, 115, 104, 0.15);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: var(--radius-lg);
+
+    background: linear-gradient(145deg,
+            rgba(255, 255, 255, 0.45),
+            rgba(255, 255, 255, 0.15));
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+
+    box-shadow:
+        0 8px 24px rgba(98, 115, 104, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .filmCard:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 25px rgba(98, 115, 104, 0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(98, 115, 104, 0.15);
 }
 
 /* =========================================
-   Imagen de la película
+   IMAGEN
    ========================================= */
+
+.imageContainer {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
 
 .filmCardImage {
     display: block;
@@ -41,147 +50,245 @@
 }
 
 /* =========================================
-   Contenedor de información
+   INFORMACIÓN
    ========================================= */
 
 .filmCardInfo {
     display: flex;
     flex-direction: column;
     flex: 1;
-    gap: 8px;
-    padding: 22px;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
 }
-
-/* Título principal */
 
 .filmTitle {
     margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
     line-height: 1.3;
-    color: #34443A;
+    color: var(--color-text-dark);
 }
 
-/* Año y duración */
+.metadataRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+}
 
 .filmMetadata {
     margin: 0;
+
     font-size: 0.85rem;
-    font-weight: 500;
+    font-weight: var(--font-weight-regular);
     line-height: 1.5;
-    color: var(--green-dark);
+    color: var(--color-text);
 }
 
-/* Puntuación */
-
-.filmScore {
-    align-self: flex-start;
-    margin: 6px 0 12px;
-    padding: 5px 14px;
-    background-color: var(--cream);
-    border-radius: 20px;
-    color: #34443A;
-    font-size: 0.85rem;
-    font-weight: 600;
-}
 
 /* =========================================
-   Botón de favoritos
+   ROTTEN TOMATOES
+   ========================================= */
+
+.filmScore {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding-left: var(--space-sm);
+
+    font-size: 0.85rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-dark);
+    white-space: nowrap;
+}
+
+.filmScore>span {
+    width: 1.25rem;
+}
+
+
+/* =========================================
+   BOTÓN DE FAVORITOS
    ========================================= */
 
 .favoriteButton {
     position: absolute;
-    top: 14px;
-    right: 14px;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    z-index: 2;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+
+    width: 42px;
+    height: 42px;
     padding: 0;
-    border: none;
-    border-radius: 50%;
-    background-color: var(--pink);
-    color: var(--green-dark);
-    font-size: 1.6rem;
+
+    background-color: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: var(--radius-full);
+    color: var(--color-primary);
     cursor: pointer;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
-    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    transition: background-color var(--transition-fast),
+        transform var(--transition-fast),
+        color var(--transition-fast);
 }
 
 .favoriteButton:hover {
-    background-color: var(--cream);
-    transform: scale(1.1);
+    background-color: rgba(255, 255, 255, 0.9);
+    transform: scale(1.08);
 }
 
+.favoriteButton[aria-pressed="true"] {
+    color: var(--color-favorite);
+}
+
+.favoriteButton:active {
+    transform: scale(0.95);
+}
+
+
 /* =========================================
-   Botón de más información
+   BOTÓN DE INFORMACIÓN
    ========================================= */
 
 .infoButton {
-    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+
     width: 100%;
+    min-height: 44px;
     margin-top: auto;
-    padding: 12px 16px;
-    border: none;
-    border-radius: 12px;
-    background-color: var(--green-dark);
-    color: #FFFFFF;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.3px;
+    padding: var(--space-sm) var(--space-md);
+
+    background-color: var(--color-glass-primary);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border: 1px solid var(--color-glass-border);
+    border-radius: var(--radius-full);
+
+    color: var(--color-text-inverse);
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+
+    transition: background-color var(--transition-normal),
+                box-shadow var(--transition-normal);
 }
 
 .infoButton:hover {
-    background-color: #4B5D50;
+    background-color: var(--color-glass-primary-hover);
+    box-shadow: 0 4px 12px rgba(52, 68, 58, 0.15);
 }
 
+.infoButton svg {
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+}
+
+.infoButton:hover svg {
+    transform: translate(2px, -2px);
+}
+
+
 /* =========================================
-   Accesibilidad
+   ACCESIBILIDAD
    ========================================= */
 
 .favoriteButton:focus-visible,
 .infoButton:focus-visible {
-    outline: 3px solid var(--green-medium);
-    outline-offset: 4px;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
 }
 
+
 /* =========================================
-   Responsive
+   RESPONSIVE - TABLET Y MÓVIL
    ========================================= */
 
-@media (max-width: 600px) {
-    .filmCard {
-        max-width: 100%;
-        border-radius: 16px;
-    }
+@media (max-width: 768px) {
 
     .filmCardInfo {
-        padding: 18px;
+        padding: var(--space-md);
     }
 
     .filmTitle {
-        font-size: 1.3rem;
+        font-size: 1.1rem;
+        overflow-wrap: anywhere;
+    }
+
+    .metadataRow {
+        gap: 6px;
+    }
+
+    .infoButton {
+        font-size: 0.85rem;
+    }
+
+    .favoriteButton {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE - MÓVIL PEQUEÑO
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    .filmCard {
+        padding: var(--space-sm);
+    }
+
+    .imageContainer {
+        border-radius: var(--radius-md);
+    }
+
+    .filmCardInfo {
+        padding: var(--space-sm);
+    }
+
+    .filmTitle {
+        font-size: var(--font-size-base);
+    }
+
+    .filmScore {
+        padding-left: 0;
     }
 }
 
 /* =========================================
-   Preferencias de movimiento
+   PREFERENCIAS DE MOVIMIENTO
    ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
     .filmCard,
+    .filmCardImage,
     .favoriteButton,
-    .infoButton {
+    .infoButton,
+    .infoButton svg {
         transition: none;
     }
 
     .filmCard:hover,
-    .favoriteButton:hover {
+    .filmCard:hover .filmCardImage,
+    .favoriteButton:hover,
+    .favoriteButton:active,
+    .infoButton:hover svg {
         transform: none;
     }
 }

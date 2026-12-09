@@ -1,22 +1,152 @@
-.navBar{
-    background-color: #F2E4DC;
-    display: flex;
-    justify-content: space-between;
-    padding: 0.7rem 3rem 0.7rem 3rem;
+/* =========================
+   BARRA DE NAVEGACIÓN
+   ========================= */
+
+.navBar {
     width: 100%;
-    position: sticky;
-    top: 0;
-    z-index: 99;
-    border: 1px solid #627368;
     text-align: center;
-    align-items: center;
 }
 
-.navBar ul{
-    display: flex;  
-    gap: 1rem;
-    li{
-        list-style: none;
-        cursor: pointer;
-    }  
+
+/* =========================
+   FONDO GLASSMORPHISM
+   ========================= */
+
+.navBarBackground {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+
+    width: 100%;
+    height: calc(65px + 1.4rem);
+    background-color: rgba(98, 115, 104, 0.45);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow: 0 4px 16px rgba(52, 68, 58, 0.08);
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   CONTENIDO DE NAVEGACIÓN
+   ========================= */
+
+.navBarContent {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    box-sizing: border-box;
+    width: 100%;
+    height: calc(65px + 1.4rem);
+
+    padding: 0.7rem var(--space-2xl);
+    gap:1rem;
+}
+
+
+/* =========================
+   LOGO
+   ========================= */
+
+.navBarContent>img {
+    width: 32px;
+    cursor: pointer;
+
+    transition: all 0.6s ease;
+}
+
+.navBarContent>img:hover{
+    opacity: 0.45;
+}
+
+
+/* =========================
+   MENÚ DE NAVEGACIÓN
+   ========================= */
+
+.navBarContent ul {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-md);
+
+    color: var(--color-text-inverse);
+}
+
+.navBarContent li {
+    list-style: none;
+    cursor: pointer;
+   
+    transition: color var(--transition-normal);
+    transition: all 0.6s ease;
+}
+
+.navBarContent li:hover {
+    
+    color: var(--color-primary-hover);
+}
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 768px) {
+
+    .navBarContent,
+    .navBarBackground {
+        height: 65px;
+    }
+
+    .navBarContent {
+        padding: 12px 20px;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .navBarContent > img {
+        width: 28px;
+        flex-shrink: 0;
+    }
+
+    .navBarContent ul {
+        align-items: center;
+        gap: 16px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .navBarContent {
+        padding: 10px 16px;
+    }
+
+    .navBarContent ul {
+        gap: 12px;
+        font-size: 0.85rem;
+    }
+}
+
+/* =========================
+   PREFERENCIAS DE MOVIMIENTO
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navBarContent li,
+    .navBarContent>img {
+        transition: none;
+    }
 }
